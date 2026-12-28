@@ -1,7 +1,7 @@
-package `is`.xyz.mpv
+package is.xyz.mpv
 
-import `is`.xyz.mpv.databinding.PlayerBinding
-import `is`.xyz.mpv.MPVLib.MpvEvent
+import is.xyz.mpv.databinding.PlayerBinding
+import is.xyz.mpv.MPVLib.MpvEvent
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.annotation.SuppressLint
@@ -1157,7 +1157,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun savePlaybackProgress() {
-        playbackProgressKey?.let { PlaybackProgress.save(this, it, psc.position, psc.duration) }
+        val key = playbackProgressKey ?: return
+        PlaybackProgress.save(this, key, psc.position, psc.duration)
     }
 
     private fun parseIntentExtras(extras: Bundle?) {
